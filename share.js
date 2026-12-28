@@ -228,18 +228,6 @@ var V = (function () {
     } paint();
   }
 
-  /* ----- Monday email. Paste the Apps Script web app address between the quotes to turn the form on. ----- */
-  var EMAIL_URL = '';
-  function signup(box) {
-    if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(EMAIL_URL)) return;
-    box.className = 'signup card'; box.innerHTML = '<div class="kicker">Every Monday</div><h3>Get the new challenge by email</h3><p>One short email a week. Leave any time. Under 13? Ask a parent to sign up.</p><form class="srow"><label>Email <input type="email" name="email" required maxlength="120" autocomplete="email"></label><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><button class="btn wine">Sign me up</button></form>';
-    var f = box.querySelector('form'); f.onsubmit = function (e) {
-      e.preventDefault(); var b = f.querySelector('button'); b.disabled = true;
-      fetch(EMAIL_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ action: 'join', email: f.email.value.trim(), website: f.website.value }) }).then(function () { track('email_signup', {}); f.outerHTML = '<p><b>Almost done.</b> Check your email and tap the button to confirm.</p>'; }, function () { b.disabled = false; toast('That did not go through. Please try again.'); });
-    };
-  }
-  document.querySelectorAll('.signup').forEach(signup);
-
   /* ----- calendar reminder ----- */
   function reminder(box) {
     box.innerHTML = '<div class="kicker">Never forget</div><h3>Put scale practice on your calendar</h3><p>Pick a time. Your phone or computer reminds you, with a link to the scale of the day.</p><div class="srow"><label>Time <input type="time" value="16:30"></label><label>Days <select><option value="MO,TU,WE,TH,FR,SA,SU">Every day</option><option value="MO,TU,WE,TH,FR">Weekdays</option><option value="MO,WE,FR">Mon, Wed, Fri</option></select></label></div><div class="srow"><button class="btn wine" type="button">Add to my calendar</button><button class="btn line" type="button">Google Calendar</button></div>';

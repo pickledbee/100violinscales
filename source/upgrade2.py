@@ -103,23 +103,12 @@ for k, (nm, num, tag, tx) in WHO.items():
     t = rd(f); wr(f, before(t, '</head>', '<meta name="robots" content="noindex,follow">')); OG2[f] = f'who-{k}.jpg'
 wr('source/who.json', json.dumps({k: v[:3] for k, v in WHO.items()}, ensure_ascii=False))
 
-# ---- weekly video kit (for Bruce; not listed in Google or the menu)
-page('kit.html', 'Weekly Video Kit', 'This week’s 20-second video: what to play, what to say and what to post.',
- sec('<span id="kw"></span>', 'Your 20-Second Video', 'It changes every Monday to match the weekly challenge. Bookmark this page.', '<div id="kt"></div>'), '<script src="games.js"></script><script>G.kit();</script>')
-
 # ---- home page
 t = rd('index.html')
 t = t.replace('<div><b>28</b><span>arpeggios</span></div>', '<div><b>25</b><span>arpeggios</span></div>')
 t = t.replace('<a class="btn gold" href="scale-001.html">Start with Scale 1</a> &nbsp; <a class="btn ghost" href="start.html">How to use this site</a>', '<a class="btn gold" href="find.html">Find my scale</a> &nbsp; <a class="btn ghost" href="scale-001.html">Start with Scale 1</a>')
-t = t.replace(B('week', '<div class="sotd" id="weekly"></div>'), B('week', '<div class="sotd" id="weekly"></div><div class="signup"></div>'))
-extra = (sec('Take a break', 'Violin games', 'Send one to your stand partner.', cards, True, 'h2') +
- '<section><div class="wrap maker"><div id="face"></div><div><div class="kicker">Who made this</div><h2 class="sec">Hi, I’m Bruce Bowers</h2><div class="rule"></div><p>I have played the violin for 47 years and taught for more than 20. I’m a registered Suzuki Method teacher through Book 6, and I have played as concertmaster and principal second violin in local symphony orchestras.</p><p>I made these scales so every violinist can practice with good notes, good sound and a clear plan, for free.</p><p><a class="btn line" href="about.html">More about me</a></p></div></div></section>')
+t = t.replace(B('week', '<div class="sotd" id="weekly"></div>'), B('week', '<div class="sotd" id="weekly"></div>'))
+extra = sec('Take a break', 'Violin games', 'Send one to your stand partner.', cards, True, 'h2')
 t = t.replace('<!--homeextra:start-->', '<!--homeextra:start-->' + extra, 1)
 wr('index.html', t)
-t = strip(rd('challenge.html')); t = t.replace('<div class="card reminder"></div>', '<div class="signup"></div><div class="card reminder"></div>') if 'class="signup"' not in t else t; wr('challenge.html', t)
 
-# ---- every page: About link in the footer
-for f in glob.glob('*.html'):
-    if f == 'widget.html': continue
-    t = rd(f); o = '© 2026 Bruce Bowers. Free to use'
-    t = t.replace(o, '© 2026 <a href="about.html">Bruce Bowers</a>. Free to use'); wr(f, t)

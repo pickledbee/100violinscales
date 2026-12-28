@@ -288,18 +288,8 @@ def gear():
     page('gear.html', 'Violin Gear Guide: Strings, Rosin, Shoulder Rests and More', 'What intermediate violinists need: strings, rosin, shoulder rests, tuners, mutes, care, bows, stands and next-step books.', body, 'gear.html')
 
 
-def about():
-    body = '''<section><div class="wrap" style="max-width:800px"><div class="kicker">About the author</div><h1 class="page">Bruce Bowers</h1><div class="rule"></div>
-<p>Bruce Bowers has played the violin for 47 years and has taught for more than 20. He is a registered Suzuki Method teacher through Book 6, and he has performed as concertmaster, assistant concertmaster and principal second violin in local symphony orchestras.</p>
-<p>He teaches Suzuki violin in the Pulaski and Green Bay area of Wisconsin, where he works with students of every age and stage, from first lessons to advanced repertoire.</p>
-<p>This site brings together the scale and bowing work an intermediate player needs in one place: every position from 1st to 5th, every core bow stroke, and every common slur pattern, free for anyone to use.</p>
-<div class="card" style="margin-top:24px"><h3>Thank you for practicing here</h3><p>If this site helps you, share it with a friend or your teacher. Need strings, rosin or a new shoulder rest? The <a href="gear.html">Gear Guide</a> links help keep this site free.</p></div>
-</div></section>'''
-    page('about.html', 'About Bruce Bowers | 100 Violin Scales', 'About Bruce Bowers, Suzuki violin teacher and author of 100 Violin Scales.', body, None)
-
-
 def extras():
-    urls = ['index.html', 'start.html', 'bowing.html', 'arpeggios.html', 'rhythms.html', 'plan.html', 'tracker.html', 'gear.html', 'about.html'] + [fname(n) for n in range(1, 101)]
+    urls = ['index.html', 'start.html', 'bowing.html', 'arpeggios.html', 'rhythms.html', 'plan.html', 'tracker.html', 'gear.html'] + [fname(n) for n in range(1, 101)]
     open(os.path.join(OUT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         ''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
     open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
@@ -309,5 +299,5 @@ def extras():
 
 
 if __name__ == '__main__':
-    home(); scale_pages(); start(); bowing(); arpeggios(); rhythms(); plan(); tracker(); gear(); about(); extras()
+    home(); scale_pages(); start(); bowing(); arpeggios(); rhythms(); plan(); tracker(); gear(); extras()
     print(len(os.listdir(OUT)))

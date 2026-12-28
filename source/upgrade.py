@@ -193,7 +193,7 @@ for fn in names:
     head = (f'<link rel="canonical" href="{url}"><meta property="og:type" content="website"><meta property="og:site_name" content="100 Violin Scales"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">'
             f'<meta property="og:image" content="{SITE}{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
             '<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="img/icon-192.png"><meta name="theme-color" content="#6b1c2e">')
-    if fn in ('404.html', 'kit.html'): head = '<meta name="robots" content="noindex">'
+    if fn in ('404.html',): head = '<meta name="robots" content="noindex">'
     t = re.sub(r'<!--og:start-->.*?<!--og:end-->', '', t, flags=re.S)
     t = before(t, '</head>', B('og', head))
     t = t.replace('Links on the <a href="gear.html">Gear Guide</a> are affiliate links;', 'Links to Amazon on the <a href="gear.html">Gear Guide</a> and scale pages are affiliate links;')
@@ -203,7 +203,7 @@ for fn in names:
     wr(fn, t)
 
 wr('manifest.webmanifest', json.dumps({'name': '100 Violin Scales', 'short_name': 'Violin Scales', 'start_url': './index.html', 'display': 'standalone', 'background_color': '#fcf9f1', 'theme_color': '#6b1c2e', 'icons': [{'src': f'img/icon-{z}.png', 'sizes': f'{z}x{z}', 'type': 'image/png'} for z in (192, 512)]}, indent=1))
-order = ['index.html', 'challenge.html', 'teachers.html'] + [f for f in names if f not in ('index.html', 'challenge.html', 'teachers.html', '404.html', 'kit.html') and not f.startswith('you-are-')]
+order = ['index.html', 'challenge.html', 'teachers.html'] + [f for f in names if f not in ('index.html', 'challenge.html', 'teachers.html', '404.html',) and not f.startswith('you-are-')]
 wr('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}{"" if u == "index.html" else u}</loc></url>\n' for u in order) + '</urlset>\n')
 
 # ---------------------------------------------------------------- QR codes

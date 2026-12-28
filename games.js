@@ -1,4 +1,4 @@
-/* Find My Scale, Name That Scale, Which Scale Are You, weekly video kit */
+/* Find My Scale, Name That Scale, Which Scale Are You */
 var G = (function () {
   var el = V.el, esc = V.esc;
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
@@ -89,15 +89,5 @@ var G = (function () {
   }
   function result(s) { return s.indexOf(Math.max.apply(null, s)); }
 
-  /* ----- weekly video kit ----- */
-  function kit() {
-    var w = V.weekNow(), s = V.weekSet(w), r = V.RH[s.rhythm][0], c = CAT[s.scales[0] - 1], d = CAT[s.scales[1] - 1], u = V.SITE + 'challenge.html';
-    el('kw').textContent = 'Week ' + w;
-    var hooks = ['This scale looks easy. Try it with this rhythm.', 'Can you play this without stopping the bow?', 'Three levels. Which one are you?', 'Play this with me. Ready?', 'Most people rush right here.', 'One scale, 20 seconds, big difference.'], h = hooks[(w - 1) % hooks.length];
-    var cap = h + '\n\nThis week’s free violin scale challenge: ' + c[1] + ' (' + c[3] + '). There’s a harder level too: ' + d[1] + ', ' + d[2].split(',')[0].toLowerCase() + '.\n\n7 days, a few minutes a day. Tag your stand partner.\n' + u + '\n\n#violin #violinpractice #violinteacher #suzukiviolin #orchestra';
-    var tea = 'Teachers: here is a free weekly scale challenge you can send to your studio. This week has three levels: ' + s.scales.map(function (n) { return CAT[n - 1][1]; }).join(', ') + '. No sign-up.\n' + u;
-    el('kt').innerHTML = '<div class="block"><h2>What to film</h2><ol class="mins"><li><b>0 to 3 seconds.</b> Violin up, look at the camera and say: “' + h + '”</li><li><b>3 to 13 seconds.</b> Play Scale ' + c[0] + ', ' + esc(c[1]) + ', ' + esc(c[3]) + '. One time up and down.</li><li><b>13 to 17 seconds.</b> Play the first few notes with this week’s twist: ' + r + '.</li><li><b>17 to 20 seconds.</b> Say: “Try it with me this week. It’s free at Free Violin Scales dot com.”</li></ol><p class="note">Hold the phone upright, by a window, with your bow arm in the picture.</p><a class="btn wine" href="' + V.file(c[0]) + '">Open the scale</a></div><div class="block"><h2>Caption for your video</h2><p class="cap">' + esc(cap) + '</p><button class="btn wine" type="button" id="k1">Copy caption</button></div><div class="block"><h2>Post for teacher groups</h2><p class="cap">' + esc(tea) + '</p><button class="btn wine" type="button" id="k2">Copy post</button></div>';
-    el('k1').onclick = function () { V.copy(cap); }; el('k2').onclick = function () { V.copy(tea); };
-  }
-  return { find: find, game: game, which: which, kit: kit, Q: Q, K: K, result: result, level: level, grp: grp };
+  return { find: find, game: game, which: which, Q: Q, K: K, result: result, level: level, grp: grp };
 })();
