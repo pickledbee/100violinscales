@@ -1,14 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://freeviolinscales.com/index.html</loc></url>
-<url><loc>https://freeviolinscales.com/start.html</loc></url>
-<url><loc>https://freeviolinscales.com/bowing.html</loc></url>
-<url><loc>https://freeviolinscales.com/arpeggios.html</loc></url>
-<url><loc>https://freeviolinscales.com/rhythms.html</loc></url>
-<url><loc>https://freeviolinscales.com/plan.html</loc></url>
-<url><loc>https://freeviolinscales.com/tracker.html</loc></url>
-<url><loc>https://freeviolinscales.com/gear.html</loc></url>
+<url><loc>https://freeviolinscales.com/</loc></url>
+<url><loc>https://freeviolinscales.com/challenge.html</loc></url>
+<url><loc>https://freeviolinscales.com/teachers.html</loc></url>
 <url><loc>https://freeviolinscales.com/about.html</loc></url>
+<url><loc>https://freeviolinscales.com/arpeggios.html</loc></url>
+<url><loc>https://freeviolinscales.com/assign.html</loc></url>
+<url><loc>https://freeviolinscales.com/bingo.html</loc></url>
+<url><loc>https://freeviolinscales.com/bowing.html</loc></url>
+<url><loc>https://freeviolinscales.com/certificate.html</loc></url>
+<url><loc>https://freeviolinscales.com/drone.html</loc></url>
+<url><loc>https://freeviolinscales.com/embed.html</loc></url>
+<url><loc>https://freeviolinscales.com/gear.html</loc></url>
+<url><loc>https://freeviolinscales.com/plan.html</loc></url>
+<url><loc>https://freeviolinscales.com/poster.html</loc></url>
+<url><loc>https://freeviolinscales.com/rhythms.html</loc></url>
+<url><loc>https://freeviolinscales.com/roulette.html</loc></url>
 <url><loc>https://freeviolinscales.com/scale-001.html</loc></url>
 <url><loc>https://freeviolinscales.com/scale-002.html</loc></url>
 <url><loc>https://freeviolinscales.com/scale-003.html</loc></url>
@@ -109,6 +116,6 @@
 <url><loc>https://freeviolinscales.com/scale-098.html</loc></url>
 <url><loc>https://freeviolinscales.com/scale-099.html</loc></url>
 <url><loc>https://freeviolinscales.com/scale-100.html</loc></url>
-<url><loc>https://freeviolinscales.com/drone.html</loc></url>
-<url><loc>https://freeviolinscales.com/assign.html</loc></url>
+<url><loc>https://freeviolinscales.com/start.html</loc></url>
+<url><loc>https://freeviolinscales.com/tracker.html</loc></url>
 </urlset>

@@ -17,7 +17,7 @@ var Store = {
   all: function () { try { return JSON.parse(localStorage.getItem(this.key) || '{}'); } catch (e) { return {}; } },
   get: function (n) { var a = this.all(); return a[n] || { log: ['', '', '', '', '', '', ''], checks: [false, false, false, false, false] }; },
   set: function (n, v) { try { var a = this.all(); a[n] = v; localStorage.setItem(this.key, JSON.stringify(a)); } catch (e) { } },
-  clear: function () { try { localStorage.removeItem(this.key); } catch (e) { } }
+  clear: function () { try { localStorage.removeItem(this.key); localStorage.removeItem('v100-days'); localStorage.removeItem('v100-badges'); } catch (e) { } }
 };
 
 /* ---------- audio: bowed-string violin model ---------- */

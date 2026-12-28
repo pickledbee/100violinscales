@@ -154,3 +154,50 @@ footer .cols{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .block{border:none;padding:0;margin:8px 0;page-break-inside:avoid}
   .notation img{min-width:0}
 }
+/* sharing, streaks, teacher tools */
+.nav a{white-space:nowrap}
+.srow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;font-family:var(--sans);font-size:15px}
+.srow input,.srow select,.tool input,.tool select{font:16px var(--sans);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--cream);color:var(--ink);max-width:100%}
+.pday{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;background:var(--soft);border-radius:12px;padding:14px 16px;margin:14px 0 0;font-family:var(--sans)}
+.pday b{color:var(--wine);font-size:17px}
+.dots{display:flex;gap:6px;margin-top:8px}
+.dots span{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--grey);font:600 13px/27px var(--sans);text-align:center}
+.dots .today{border-color:var(--gold)}.dots .on{background:var(--teal);border-color:var(--teal);color:#fff}
+.dare{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;background:var(--wine);color:#fff;border-radius:14px;padding:16px 20px;margin:14px 0;font-size:20px}
+.pic{display:block;width:100%;max-width:340px;border-radius:12px;margin-top:14px}
+.crumbs{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mini{font:600 13px var(--sans);color:var(--wine);background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.gmini{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.gmini .gitem{background:var(--cream)}
+.adnote{font-family:var(--sans);font-size:13px;color:var(--grey);margin:12px 0 0}
+.statrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:18px 0}
+.statrow div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;font-family:var(--sans)}
+.statrow b{display:block;font:700 34px var(--serif);color:var(--wine)}.statrow span{font-size:14px;color:var(--grey)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px;margin:14px 0 24px}
+.badge{border:1.5px dashed var(--line);border-radius:12px;padding:12px;font-family:var(--sans);color:var(--grey)}
+.badge b{display:block;font-size:15px}.badge span{font-size:13px}
+.badge.on{border:1.5px solid var(--gold);background:#fff}.badge.on b{color:var(--wine)}
+.plan7 label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.plan7 input{width:22px;height:22px;flex:none;margin-top:4px;accent-color:var(--wine)}
+.sotd{background:#fff;border:2px solid var(--gold);border-radius:16px;padding:18px 22px;margin:22px 0;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;font-family:var(--sans)}
+.sotd b{font-family:var(--serif);font-size:24px;color:var(--wine)}
+.tool label{display:grid;gap:6px;font:600 14px var(--sans);color:var(--grey);margin:12px 0}
+.tool .btn{margin-top:8px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:88vw;background:var(--ink);color:#fff;font:500 15px var(--sans);padding:12px 20px;border-radius:12px;opacity:0;visibility:hidden;transition:opacity .2s;z-index:60}
+#toast.show{opacity:1;visibility:visible}
+.qrfoot{display:none}
+[hidden]{display:none!important}
+@media (max-width:1100px){
+  .menu-btn{display:block}
+  .nav{display:none;position:absolute;top:60px;left:0;right:0;background:var(--wine-d);flex-direction:column;padding:8px 12px 14px;max-height:calc(100vh - 60px);overflow:auto}
+  .nav.open{display:flex}.nav a{padding:12px}
+}
+@media (min-width:1101px){.nav a{padding:8px 8px}}
+@media print{
+  #toast,.screen-only{display:none!important}
+  .qrfoot{display:flex;gap:14px;align-items:center;margin-top:14px;font:11pt var(--sans)}
+  .qrfoot img{width:80px;height:80px;min-width:0}
+}
+.crumbs{justify-content:flex-start;gap:6px}.crumbs>.mini{margin-left:auto}
+.hero .staff-art{width:100%;max-width:min(640px,100%)}
+.hero .btn{margin:5px 0}
