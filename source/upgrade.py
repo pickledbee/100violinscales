@@ -13,8 +13,9 @@ wr('catalog.js', '/* number, title, position, bowing, tempo, bowing family */\nv
 GEAR = {html.unescape(n): u for n, u in re.findall(r'<div class="gitem"><h3>(.*?)</h3>.*?href="(.*?)"', rd('gear.html'), re.S)}
 assert len(GEAR) == 37
 
-NAV = [('index.html', 'Scales'), ('challenge.html', 'This Week'), ('start.html', 'Start Here'), ('bowing.html', 'Bowing'), ('arpeggios.html', 'Arpeggios'), ('rhythms.html', 'Rhythms'), ('plan.html', 'Plan'), ('drone.html', 'Drones'), ('tracker.html', 'My Tracker'), ('teachers.html', 'Teachers'), ('gear.html', 'Gear')]
-SUB = {f: 'teachers.html' for f in ('assign.html', 'bingo.html', 'certificate.html', 'roulette.html', 'poster.html', 'embed.html')}
+NAV = [('index.html', 'Scales'), ('challenge.html', 'This Week'), ('start.html', 'Start Here'), ('bowing.html', 'Bowing'), ('arpeggios.html', 'Arpeggios'), ('rhythms.html', 'Rhythms'), ('plan.html', 'Plan'), ('drone.html', 'Drones'), ('games.html', 'Games'), ('tracker.html', 'Tracker'), ('teachers.html', 'Teachers'), ('gear.html', 'Gear')]
+SUB = {f: 'teachers.html' for f in ('assign.html', 'bingo.html', 'certificate.html', 'poster.html', 'embed.html')}
+SUB.update({'roulette.html': 'games.html', 'game.html': 'games.html', 'which.html': 'games.html', 'find.html': 'index.html'})
 
 # ---------------------------------------------------------------- gear per scale
 BOW = {
@@ -174,12 +175,16 @@ if(!g('teacher').hidden){draw();g('make').addEventListener('click',function(){va
 t = re.sub(r'<script id="recjs">.*?</script>', '', t, flags=re.S).replace('\n</body>', REC + '\n</body>')
 wr('assign.html', t)
 
+OG2 = {}
+exec(compile(rd('source/upgrade2.py'), 'source/upgrade2.py', 'exec'))
+
 # ---------------------------------------------------------------- every page: menu, link preview, footer, scripts
 OG = {'challenge.html': 'og-challenge.jpg', 'teachers.html': 'og-teachers.jpg', 'bingo.html': 'og-teachers.jpg', 'certificate.html': 'og-teachers.jpg', 'poster.html': 'og-teachers.jpg', 'embed.html': 'og-teachers.jpg', 'assign.html': 'og-teachers.jpg'}
+OG.update(OG2)
 names = sorted(f for f in glob.glob('*.html') if f != 'widget.html')
 for fn in names:
     t = rd(fn)
-    act = SUB.get(fn, fn)
+    act = 'arpeggios.html' if fn.startswith('arpeggio-') else 'games.html' if fn.startswith('you-are-') else SUB.get(fn, fn)
     nav = ''.join(f'<a href="{h}"{" class=on" if h == act else ""}>{n}</a>' for h, n in NAV)
     t = re.sub(r'<nav class="nav">.*?</nav>', f'<nav class="nav">{nav}</nav>', t, flags=re.S)
     title = html.unescape(re.search(r'<title>(.*?)</title>', t, re.S).group(1)); desc = html.unescape(re.search(r'name="description" content="(.*?)"', t, re.S).group(1))
@@ -188,7 +193,7 @@ for fn in names:
     head = (f'<link rel="canonical" href="{url}"><meta property="og:type" content="website"><meta property="og:site_name" content="100 Violin Scales"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">'
             f'<meta property="og:image" content="{SITE}{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
             '<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="img/icon-192.png"><meta name="theme-color" content="#6b1c2e">')
-    if fn == '404.html': head = '<meta name="robots" content="noindex">'
+    if fn in ('404.html', 'kit.html'): head = '<meta name="robots" content="noindex">'
     t = re.sub(r'<!--og:start-->.*?<!--og:end-->', '', t, flags=re.S)
     t = before(t, '</head>', B('og', head))
     t = t.replace('Links on the <a href="gear.html">Gear Guide</a> are affiliate links;', 'Links to Amazon on the <a href="gear.html">Gear Guide</a> and scale pages are affiliate links;')
@@ -198,7 +203,7 @@ for fn in names:
     wr(fn, t)
 
 wr('manifest.webmanifest', json.dumps({'name': '100 Violin Scales', 'short_name': 'Violin Scales', 'start_url': './index.html', 'display': 'standalone', 'background_color': '#fcf9f1', 'theme_color': '#6b1c2e', 'icons': [{'src': f'img/icon-{z}.png', 'sizes': f'{z}x{z}', 'type': 'image/png'} for z in (192, 512)]}, indent=1))
-order = ['index.html', 'challenge.html', 'teachers.html'] + [f for f in names if f not in ('index.html', 'challenge.html', 'teachers.html', '404.html')]
+order = ['index.html', 'challenge.html', 'teachers.html'] + [f for f in names if f not in ('index.html', 'challenge.html', 'teachers.html', '404.html', 'kit.html') and not f.startswith('you-are-')]
 wr('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}{"" if u == "index.html" else u}</loc></url>\n' for u in order) + '</urlset>\n')
 
 # ---------------------------------------------------------------- QR codes
@@ -210,3 +215,4 @@ def qr(url, out):
 qr(SITE, 'img/qr-home.svg')
 for s in SC: qr(f"{SITE}scale-{s['num']:03d}.html", f"img/qr-{s['num']:03d}.svg")
 print('pages', len(names))
+for k, p, f, b in ARP: qr(SITE + f, f'img/qr-{f[:-5]}.svg')

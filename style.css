@@ -201,3 +201,14 @@ footer .cols{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .crumbs{justify-content:flex-start;gap:6px}.crumbs>.mini{margin-left:auto}
 .hero .staff-art{width:100%;max-width:min(640px,100%)}
 .hero .btn{margin:5px 0}
+/* find, games, about */
+.ask{border:0;padding:0;margin:0 0 22px}.ask legend{font:600 18px var(--sans);color:var(--wine);margin-bottom:10px;padding:0}.ask .chip{padding:11px 16px;margin:0 8px 8px 0;font-size:16px}
+.block h2.big{font:700 34px/1.15 var(--serif);letter-spacing:0;text-transform:none;margin:4px 0 8px}
+.mins li{margin:8px 0}.cap{white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:14px;overflow-wrap:anywhere}
+.gtop{display:flex;justify-content:space-between;font:600 17px var(--sans)}.gtop b{font-size:28px;color:var(--wine)}
+.gmsg{font:700 28px var(--serif);text-align:center;margin:18px 0}.gmsg.yes{color:var(--teal)}.gmsg.no{color:var(--wine)}
+.gans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}.gans .btn{padding:18px 10px;font-size:17px;border-radius:14px}.gans.one{grid-template-columns:1fr;margin-top:16px}.gans.one .btn{text-align:left}
+.maker{display:flex;gap:28px;align-items:center;flex-wrap:wrap}.maker>div:last-child{flex:1 1 320px;max-width:720px}.maker img{width:220px;border-radius:16px;display:block}#face:empty{display:none}
+.signup:empty{display:none}.card h3{margin-top:0}
+.block .player+.notation{margin-top:14px}
+@media(max-width:640px){.shead{padding:14px 16px;gap:12px}.shead .num{flex-basis:50px;height:50px;font-size:21px}.shead .right{margin-left:0;text-align:left;width:100%}}
