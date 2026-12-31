@@ -19,6 +19,10 @@ The PDF edition of the book is kept in the `book` folder.
 The `source` folder holds the Python scripts that engrave the notation and lay out the book (ReportLab).
 Run `python3 book.py out.pdf` for the PDF. For the website, run `python3 site_svg.py` and then `python3 site.py`; the site is written to the main folder of this repo, which GitHub Pages serves.
 
+## All-instrument pages
+
+`treble.js` draws and plays scales for 17 treble clef instruments. To rebuild those pages, run `node source/build_treble.js` and then `python3 source/previews_treble.py`. If you ever rerun `site.py`, run these two afterward.
+
 ## Amazon affiliate disclosure
 
 As an Amazon Associate I earn from qualifying purchases. The PDF contains Amazon affiliate links. If you buy something through one of them, I may earn a small commission at no extra cost to you.

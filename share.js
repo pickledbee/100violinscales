@@ -53,7 +53,7 @@ var V = (function () {
   }
   function share(text, url, what) {
     track('share', { method: navigator.share ? 'native' : 'copy', content_type: what || 'page', item_id: url });
-    if (navigator.share) navigator.share({ title: '100 Violin Scales', text: text, url: url }).catch(function (e) { if (e && e.name !== 'AbortError') copy(text + ' ' + url); });
+    if (navigator.share) navigator.share({ title: document.title, text: text, url: url }).catch(function (e) { if (e && e.name !== 'AbortError') copy(text + ' ' + url); });
     else copy(text + ' ' + url);
   }
   /* any element with data-share="text" shares data-url (or this page) */
@@ -63,7 +63,7 @@ var V = (function () {
     if (b.dataset.share !== undefined) share(b.dataset.share, url, kind);
     else if (b.dataset.copy !== undefined) { track('share', { method: 'copy_link', content_type: kind, item_id: url }); copy(b.dataset.copy || url); }
     else if (b.dataset.fb !== undefined) { track('share', { method: 'facebook', content_type: kind, item_id: url }); window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url), '_blank', 'noopener,width=640,height=560'); }
-    else { track('share', { method: 'email', content_type: kind, item_id: url }); location.href = 'mailto:?subject=' + encodeURIComponent('Free violin scales') + '&body=' + encodeURIComponent(b.dataset.mail + '\n\n' + url); }
+    else { track('share', { method: 'email', content_type: kind, item_id: url }); location.href = 'mailto:?subject=' + encodeURIComponent(b.dataset.subject || 'Free violin scales') + '&body=' + encodeURIComponent(b.dataset.mail + '\n\n' + url); }
   });
   function pageUrl() { var f = location.pathname.split('/').pop() || ''; return SITE + (f === 'index.html' ? '' : f); }
 
